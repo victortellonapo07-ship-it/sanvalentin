@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi 14 de febrero?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+    }
+
+    p {
+      font-size: 1.2em;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .gallery img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    button {
+      font-size: 1.1em;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background-color: pink;
+    }
+
+    .no {
+      background-color: lightgray;
+      position: absolute;
+    }
+
+    #buttons {
+      position: relative;
+      height: 100px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💖 ¿Quieres ser mi 14 de febrero? 💖</h1>
+
+  <p>
+    Contigo todo es mejor  
+    y este 14 de febrero  
+    me gustaría que fuera contigo ✨
+  </p>
+
+  <!-- Música -->
+  <audio id="music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <button onclick="playMusic()">🎵 Música</button>
+
+  <div class="gallery">
+    <img src="foto1.jpeg">
+    <img src="foto2.jpeg">
+    <img src="foto3.jpeg">
+  </div>
+
+  <div id="buttons">
+    <button class="yes" onclick="sayYes()">Sí 💕</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+  </div>
+
+  <h2 id="response"></h2>
+
+  <script>
+    function sayYes() {
+      document.getElementById("response").innerHTML =
+        "💘 Sabía que dirías que sí 💘";
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      btn.style.left = Math.random() * 300 + "px";
+      btn.style.top = Math.random() * 60 + "px";
+    }
+
+    function playMusic() {
+      document.getElementById("music").play();
+    }
+  </script>
+
+</body>
+</html>
